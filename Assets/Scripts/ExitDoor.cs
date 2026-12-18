@@ -10,6 +10,7 @@ public class ExitDoor : MonoBehaviour, IInteractable
     public Transform doorPivotR;
     public GameObject victoryPanel;
     public AudioSource victoryAudio;
+    public TimerManager timerManager;
 
     [Header("Paramètres d'ouverture")]
     public float openAngleLeft = 90f;
@@ -90,6 +91,12 @@ public class ExitDoor : MonoBehaviour, IInteractable
             col.enabled = false;
         }
 
+        // Arrêter le chronomètre
+        if (timerManager != null)
+        {
+            timerManager.StopTimer();
+        }
+
         // Afficher le message de victoire
         if (victoryPanel != null)
         {
@@ -101,7 +108,7 @@ public class ExitDoor : MonoBehaviour, IInteractable
         {
             victoryAudio.Play();
         }
-        
+
         isOpening = false;
         isOpened = true;
 

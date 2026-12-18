@@ -1,5 +1,12 @@
 # 🎮 The Last Revolution – Escape Room
 
+## GitHub Repository
+
+The source code and Unity project are available on GitHub:
+
+[The Last Revolution – Escape Room](https://github.com/ilhamaboulkanatir1-cyber/The-Last-Revolution-Escape-Room)
+
+
 ## 1. Présentation du projet
 
 **The Last Revolution** est un jeu vidéo 3D de type *Escape Room*, développé avec le moteur **Unity 6.3 LTS** et le langage de programmation **C#**.
@@ -336,4 +343,8 @@ Ce projet représente une mise en pratique des compétences acquises en dévelop
 - **Nom du projet :** The Last Revolution
 - **Type :** Escape Room 3D
 - **Moteur :** Unity 6.3 LTS
-- **Langage :** C#
+- **Langage :** C# 
+## Known Bugs
+
+- No blocking bugs have been identified at the time of writing.
+- Any issue discovered during the final testing will be documented here.

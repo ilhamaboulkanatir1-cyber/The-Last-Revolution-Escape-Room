@@ -1,44 +1,52 @@
 using UnityEngine;
+using TMPro;
 
 public class PlayerInteraction : MonoBehaviour
 {
     [Header("Paramètres d'interaction")]
-    public float interactionDistance = 3f;
+    public float interactionDistance = 2.5f;
+
+    [Header("Interface")]
+    public TextMeshProUGUI interactionPrompt;
+
+    void Start()
+    {
+        if (interactionPrompt != null)
+            interactionPrompt.gameObject.SetActive(false);
+    }
 
     void Update()
     {
-        // Vérifier si la caméra principale existe
         if (Camera.main == null)
             return;
 
-        // Détecter un objet devant la caméra
-        if (Physics.Raycast(
+        bool objectDetected = Physics.Raycast(
             Camera.main.transform.position,
             Camera.main.transform.forward,
             out RaycastHit hit,
-            interactionDistance))
+            interactionDistance
+        );
+
+        if (objectDetected)
         {
-            // Afficher le nom de l'objet détecté
-            Debug.Log("Objet détecté : " + hit.collider.name);
+            IInteractable interactable =
+                hit.collider.GetComponentInParent<IInteractable>();
 
-            // Vérifier si la touche E est pressée
-            if (Input.GetKeyDown(KeyCode.E))
+            if (interactable != null)
             {
-                // Chercher le composant IInteractable sur l'objet ou son parent
-                IInteractable interactable =
-                    hit.collider.GetComponentInParent<IInteractable>();
+                if (interactionPrompt != null)
+                    interactionPrompt.gameObject.SetActive(true);
 
-                if (interactable != null)
+                if (Input.GetKeyDown(KeyCode.E))
                 {
-                    // Exécuter l'interaction
                     interactable.Interact();
                 }
-                else
-                {
-                    Debug.Log("Cet objet n'est pas interactif : " +
-                              hit.collider.name);
-                }
+
+                return;
             }
         }
+
+        if (interactionPrompt != null)
+            interactionPrompt.gameObject.SetActive(false);
     }
 }
