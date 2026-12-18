@@ -2,10 +2,12 @@
 
 ## GitHub Repository
 
-The source code and Unity project are available on GitHub:
+Le code source et le projet Unity sont disponibles sur GitHub :
+ *https://github.com/ilhamaboulkanatir1-cyber/The-Last-Revolution-Escape-Room*
 
 [The Last Revolution – Escape Room](https://github.com/ilhamaboulkanatir1-cyber/The-Last-Revolution-Escape-Room)
 
+---
 
 ## 1. Présentation du projet
 
@@ -13,15 +15,15 @@ The source code and Unity project are available on GitHub:
 
 Le joueur se retrouve dans une pièce fermée contenant plusieurs objets interactifs, des énigmes et des mécanismes de verrouillage.
 
-Pour réussir à s'échapper, il doit explorer l'environnement, collecter des clés, découvrir un code secret, ouvrir des meubles et résoudre les différentes étapes du jeu.
+Pour réussir à s'échapper, il doit explorer l'environnement, collecter des clés, découvrir un code secret, ouvrir des meubles et résoudre différentes énigmes.
 
-Le projet met en pratique plusieurs concepts du développement de jeux vidéo 3D, notamment la programmation orientée objet, les interactions, les animations, la gestion des objets et les interfaces utilisateur.
+Le projet met en pratique plusieurs concepts du développement de jeux vidéo 3D, notamment la programmation orientée objet, les interactions, les animations, la gestion des objets, les interfaces utilisateur et les systèmes de chronométrage.
 
 ---
 
 ## 2. Objectifs du projet
 
-Les principaux objectifs de ce projet sont :
+Les principaux objectifs sont :
 
 - Concevoir un environnement 3D interactif avec Unity.
 - Développer un système de déplacement à la première personne.
@@ -29,8 +31,10 @@ Les principaux objectifs de ce projet sont :
 - Mettre en place un système de récupération et de gestion des clés.
 - Développer un mécanisme de verrouillage avec un clavier numérique (Keypad).
 - Créer des animations pour l'ouverture des meubles et des portes.
-- Ajouter des effets sonores pour améliorer l'expérience de jeu.
-- Concevoir une interface utilisateur pour afficher les informations et le message de victoire.
+- Ajouter des effets sonores.
+- Concevoir une interface utilisateur.
+- Ajouter un chronomètre pour suivre la durée de la partie.
+- Permettre au joueur de recommencer la partie.
 
 ---
 
@@ -41,6 +45,8 @@ Le joueur commence son aventure dans une pièce fermée. Il doit accomplir plusi
 ### Étape 1 : Explorer la pièce
 
 Le joueur explore l'environnement en vue à la première personne afin de repérer les objets interactifs et les indices nécessaires à sa progression.
+
+Un message d'interaction apparaît lorsqu'il regarde un objet interactif à proximité.
 
 ### Étape 2 : Trouver la première clé
 
@@ -62,7 +68,7 @@ Le système vérifie si l'inventaire contient la petite clé.
 
 Le joueur interagit avec le livre pour afficher son contenu.
 
-Une interface de lecture apparaît et présente un indice contenant le code secret :
+Une interface de lecture apparaît et présente le code secret :
 
 **Code secret : 2580**
 
@@ -105,29 +111,26 @@ Le joueur découvre un message confirmant la réussite de sa mission.
 
 ## 4. Technologies et outils utilisés
 
-| Technologie / Outil | Utilisation |
-|---|---|
-| Unity 6.3 LTS | Création de l'environnement 3D et développement du jeu |
-| C# | Programmation des scripts et des interactions |
-| Visual Studio | Écriture et modification du code C# |
-| Unity Audio System | Gestion des effets sonores |
-| Unity UI | Création des interfaces utilisateur |
-| Unity Physics | Détection des objets et gestion des collisions |
+- **Unity 6.3 LTS :** création de l'environnement 3D et développement du jeu.
+- **C# :** programmation des scripts et des interactions.
+- **Visual Studio :** écriture et modification du code C#.
+- **Unity Audio System :** gestion des effets sonores.
+- **Unity UI :** création des interfaces utilisateur.
+- **TextMeshPro :** affichage des textes dans l'interface.
+- **Unity Physics :** détection des objets et gestion des collisions.
 
 ---
 
 ## 5. Architecture du projet
 
-Le projet est organisé autour de plusieurs éléments principaux :
+Le projet est organisé autour de plusieurs éléments principaux.
 
 ### 5.1. Système du joueur
 
 Le joueur utilise une caméra à la première personne pour explorer la pièce.
 
-Les scripts responsables de son fonctionnement sont :
-
 - `PlayerMovement.cs` : contrôle le déplacement du joueur.
-- `MouseLook.cs` : permet de contrôler l'orientation de la caméra avec la souris.
+- `MouseLook.cs` : contrôle l'orientation de la caméra.
 - `PlayerInteraction.cs` : détecte les objets interactifs situés devant le joueur.
 
 ### 5.2. Système d'interaction
@@ -146,12 +149,13 @@ public interface IInteractable
 Les objets interactifs implémentent cette interface afin de définir leur propre comportement.
 
 Par exemple :
+
 - Une clé peut être récupérée.
 - Un coffre peut être ouvert.
 - Un livre peut être consulté.
 - Une porte peut être déverrouillée.
 
-Cette approche permet d'utiliser un système d'interaction commun pour différents objets.
+Un message `Press E` apparaît lorsque le joueur se trouve à proximité d'un objet interactif.
 
 ### 5.3. Système d'inventaire
 
@@ -165,26 +169,36 @@ Les principales opérations sont :
 - `HasItem()` : vérifier si un objet est disponible.
 - `RemoveItem()` : retirer un objet de l'inventaire.
 
-L'inventaire est utilisé pour vérifier si le joueur possède les clés nécessaires à sa progression.
+### 5.4. Système de chronométrage
+
+Le script `TimerManager.cs` permet de mesurer le temps écoulé pendant la partie.
+
+Le chronomètre est affiché dans l'interface utilisateur et s'arrête lorsque le joueur termine le jeu.
+
+### 5.5. Système de redémarrage
+
+Le script `RestartManager.cs` permet de recommencer la partie avec la touche `R`.
+
+Le redémarrage recharge la scène afin de réinitialiser la progression du joueur, notamment l'inventaire et la position initiale des objets.
 
 ---
 
 ## 6. Description des scripts principaux
 
-| Script | Rôle |
-|---|---|
-| `IInteractable.cs` | Définit l'interface commune des objets interactifs. |
-| `PlayerMovement.cs` | Gère le déplacement du joueur. |
-| `MouseLook.cs` | Gère la rotation de la caméra. |
-| `PlayerInteraction.cs` | Détecte les objets interactifs avec un Raycast. |
-| `Inventory.cs` | Gère les objets collectés par le joueur. |
-| `ChestKey.cs` | Gère la récupération de la clé du coffre. |
-| `TreasureChestInteraction.cs` | Vérifie la présence de la clé et déclenche l'ouverture du coffre. |
-| `Note.cs` | Gère l'ouverture et la fermeture du livre. |
-| `Keypad.cs` | Permet de saisir et de vérifier le code secret. |
-| `CabinetController.cs` | Contrôle l'animation d'ouverture des portes de l'armoire. |
-| `ExitKey.cs` | Gère la récupération de la clé de sortie. |
-| `ExitDoor.cs` | Vérifie la clé de sortie et contrôle l'ouverture de la porte finale. |
+- `IInteractable.cs` : définit l'interface commune des objets interactifs.
+- `PlayerMovement.cs` : gère le déplacement du joueur.
+- `MouseLook.cs` : gère la rotation de la caméra.
+- `PlayerInteraction.cs` : détecte les objets interactifs avec un Raycast et affiche le message d'interaction.
+- `Inventory.cs` : gère les objets collectés par le joueur.
+- `ChestKey.cs` : gère la récupération de la clé du coffre.
+- `TreasureChestInteraction.cs` : vérifie la présence de la clé et déclenche l'ouverture du coffre.
+- `Note.cs` : gère l'ouverture et la fermeture du livre.
+- `Keypad.cs` : permet de saisir et de vérifier le code secret.
+- `CabinetController.cs` : contrôle l'animation d'ouverture des portes de l'armoire.
+- `ExitKey.cs` : gère la récupération de la clé de sortie.
+- `ExitDoor.cs` : vérifie la clé de sortie et contrôle l'ouverture de la porte finale.
+- `TimerManager.cs` : gère le chronomètre et son arrêt à la fin de la partie.
+- `RestartManager.cs` : permet de redémarrer la scène et de réinitialiser la partie.
 
 ---
 
@@ -197,6 +211,8 @@ Le script `PlayerInteraction.cs` utilise un **Raycast** pour détecter les objet
 Lorsqu'un objet est détecté, le système vérifie s'il possède l'interface `IInteractable`.
 
 Si l'objet est interactif et que le joueur appuie sur `E`, sa méthode `Interact()` est exécutée.
+
+La distance d'interaction est configurée à 2,5 mètres.
 
 ### 7.2. Gestion des clés
 
@@ -211,9 +227,11 @@ Avant chaque déverrouillage, le système vérifie la présence de la clé corre
 
 ### 7.3. Ouverture du coffre et de l'armoire
 
-Le script `CabinetController.cs` utilise les rotations des objets `Transform` pour animer l'ouverture des portes.
+Le système utilise des animations pour contrôler l'ouverture des éléments interactifs.
 
-L'animation est réalisée avec une Coroutine et la méthode `Quaternion.Slerp()` afin d'obtenir une transition progressive entre la position initiale et la position finale.
+Le script `CabinetController.cs` utilise les rotations des objets `Transform` pour animer les portes de l'armoire.
+
+L'animation est réalisée avec une Coroutine et la méthode `Quaternion.Slerp()` afin d'obtenir une transition progressive.
 
 ### 7.4. Fonctionnement du Keypad
 
@@ -221,26 +239,35 @@ Le script `Keypad.cs` permet au joueur de saisir un code numérique.
 
 Le code saisi est comparé au code secret `2580`.
 
-Si le code est incorrect, la saisie est réinitialisée et le joueur peut réessayer.
-
-Si le code est correct, le système déclenche l'ouverture de l'armoire principale.
+- Si le code est incorrect, la saisie est réinitialisée et le joueur peut réessayer.
+- Si le code est correct, le système déclenche l'ouverture de l'armoire principale.
 
 ### 7.5. Gestion de la porte finale
 
 Le script `ExitDoor.cs` vérifie si le joueur possède la clé de sortie.
 
-Si la condition est remplie, les portes s'ouvrent et le panneau de victoire est affiché.
+Si la condition est remplie, la porte s'ouvre et le panneau de victoire est affiché.
+
+Le chronomètre s'arrête lorsque la victoire est déclenchée.
+
+### 7.6. Gestion du redémarrage
+
+Le script `RestartManager.cs` permet de recharger la scène avec la touche `R`.
+
+Cette opération remet le jeu à son état initial et permet au joueur de recommencer une nouvelle partie.
 
 ---
 
 ## 8. Interfaces utilisateur et effets sonores
 
-Le projet comprend plusieurs éléments d'interface et effets sonores :
+Le projet comprend plusieurs éléments d'interface et effets sonores.
 
 ### Interfaces utilisateur
 
 - **BookPanel :** affiche le contenu du livre et le code secret.
 - **VictoryPanel :** affiche un message lorsque le joueur réussit à s'échapper.
+- **InteractionPrompt :** affiche le message `Press E` lorsqu'un objet interactif est détecté à proximité.
+- **TimerText :** affiche le temps écoulé pendant la partie.
 
 ### Effets sonores
 
@@ -258,15 +285,14 @@ Ces effets permettent de donner un retour sonore aux actions du joueur.
 
 ## 9. Commandes du jeu
 
-| Touche | Action |
-|---|---|
-| Z / Q / S / D ou touches configurées | Déplacement du joueur |
-| Souris | Orientation de la caméra |
-| E | Interagir avec les objets |
-| Échap | Fermer le livre ou désactiver le Keypad |
-| 0 à 9 | Saisir le code secret |
-| Entrée | Valider le code |
-| Retour arrière | Effacer le dernier chiffre |
+- **Z / Q / S / D :** déplacement du joueur.
+- **Souris :** orientation de la caméra.
+- **E :** interagir avec les objets.
+- **Échap :** fermer le livre ou désactiver le Keypad.
+- **0 à 9 :** saisir le code secret.
+- **Entrée :** valider le code.
+- **Retour arrière :** effacer le dernier chiffre.
+- **R :** recommencer la partie.
 
 ---
 
@@ -292,21 +318,20 @@ Ces effets permettent de donner un retour sonore aux actions du joueur.
 
 ## 11. Tests et vérifications
 
-Les principales fonctionnalités à tester sont :
+Le projet a été testé afin de vérifier le bon fonctionnement des principales fonctionnalités.
 
-- Déplacement et orientation du joueur.
-- Détection des objets interactifs.
-- Récupération des clés.
-- Vérification de la présence des clés dans l'inventaire.
-- Ouverture du coffre.
-- Affichage et fermeture du livre.
-- Validation du code correct `2580`.
-- Gestion des codes incorrects.
-- Ouverture de l'armoire principale.
-- Récupération de la clé de sortie.
-- Déverrouillage de la porte finale.
-- Affichage du message de victoire.
-- Lecture des effets sonores.
+Les tests réalisés couvrent notamment :
+
+- L'affichage et la disparition du message d'interaction.
+- La récupération des clés et le fonctionnement de l'inventaire.
+- Le verrouillage et le déverrouillage des portes.
+- Le fonctionnement du Keypad avec un code incorrect et le code correct.
+- La stabilité des animations lors d'interactions répétées.
+- L'affichage du panneau de victoire et l'arrêt du chronomètre.
+- La durée d'ouverture des portes à différentes fréquences d'images.
+- Le redémarrage de la scène avec la touche `R`.
+
+Les huit points de test détaillés et leurs résultats sont présentés dans le fichier **`Testing_Points.md`**.
 
 ---
 
@@ -321,8 +346,10 @@ Durant le développement, plusieurs aspects techniques ont nécessité des ajust
 - Correction des références du Keypad pour garantir l'ouverture de l'armoire principale.
 - Gestion des états d'activation et de désactivation du Keypad.
 - Synchronisation de l'affichage du livre avec l'ouverture du coffre.
+- Gestion du chronomètre et de son arrêt lors de la victoire.
+- Réinitialisation de la scène et de la progression du joueur.
 
-Ces ajustements ont permis d'améliorer la cohérence du fonctionnement du jeu.
+Ces ajustements ont permis d'améliorer la cohérence et la stabilité du fonctionnement du jeu.
 
 ---
 
@@ -330,7 +357,7 @@ Ces ajustements ont permis d'améliorer la cohérence du fonctionnement du jeu.
 
 **The Last Revolution** est un projet pratique permettant de découvrir et d'appliquer les différentes étapes de création d'un jeu vidéo 3D avec Unity et C#.
 
-Il combine la conception d'un environnement interactif, la programmation orientée objet, la gestion des collisions, les animations, les interfaces utilisateur et les effets sonores.
+Il combine la conception d'un environnement interactif, la programmation orientée objet, la gestion des collisions, les animations, les interfaces utilisateur, les effets sonores et la gestion de la progression du joueur.
 
 Ce projet représente une mise en pratique des compétences acquises en développement et en programmation dans un environnement 3D.
 
@@ -343,8 +370,10 @@ Ce projet représente une mise en pratique des compétences acquises en dévelop
 - **Nom du projet :** The Last Revolution
 - **Type :** Escape Room 3D
 - **Moteur :** Unity 6.3 LTS
-- **Langage :** C# 
-## Known Bugs
+- **Langage :** C#
 
-- No blocking bugs have been identified at the time of writing.
-- Any issue discovered during the final testing will be documented here.
+---
+
+## 15. Problèmes connus
+
+Aucun problème bloquant n'a été identifié lors des tests effectués.
