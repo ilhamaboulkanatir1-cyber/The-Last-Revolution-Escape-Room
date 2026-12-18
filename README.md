@@ -1,5 +1,21 @@
 # 🎮 The Last Revolution – Escape Room
 
+Auteur
+
+Projet réalisé par :
+
+Nom et prénom : Ilham ABOULKANATIR
+
+Nom du projet : The Last Revolution
+
+Type : Escape Room 3D
+
+Moteur : Unity 6.3 LTS
+
+Langage : C#
+
+GitHub : ilhamaboulkanatir1-cyber
+
 ## GitHub Repository
 
 Le code source et le projet Unity sont disponibles sur GitHub :
